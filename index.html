@@ -517,8 +517,18 @@ function bindBoughtButtons() {
 }
 
 function renderPriority() {
-  const list = PRIORITY_N.map(n => ITEMS.find(i => i.n === n)).filter(Boolean);
-  document.getElementById('priority-grid').innerHTML = list.map(itemCard).join('');
+  // Bought priority gifts drop out of this section (they stay in the full
+  // wishlist below) — Grayson, 2026-12-07: "remove the boughts from the
+  // priority down to the commoner section not entirely". Unmarking a gift
+  // brings it back up here automatically.
+  const list = PRIORITY_N.map(n => ITEMS.find(i => i.n === n)).filter(Boolean).filter(i => !bought.has(i.n));
+  const section = document.querySelector('.priority');
+  if (list.length === 0) {
+    section.style.display = 'none';
+  } else {
+    section.style.display = '';
+    document.getElementById('priority-grid').innerHTML = list.map(itemCard).join('');
+  }
 }
 
 function renderGrid() {
